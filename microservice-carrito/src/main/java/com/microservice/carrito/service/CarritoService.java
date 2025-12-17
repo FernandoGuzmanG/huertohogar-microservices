@@ -138,8 +138,8 @@ public class CarritoService {
                     item.getCantidad(),
                     item.getMontoTotal(),
                     prodInfo.getNombre(),
-                    prodInfo.getUrlImagen(),
-                    prodInfo.getUnidadMedida(),
+                    prodInfo.getImagen(),
+                    prodInfo.getUnidad(),
                     prodInfo.getPrecio()
             );
         }).collect(Collectors.toList());

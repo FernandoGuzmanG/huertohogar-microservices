@@ -19,8 +19,8 @@ public class ProductoDTO {
     private Integer stock;
 
     @Schema(description = "URL de la imagen del producto.", example = "https://ejemplo.com/img/manzana.jpg" )
-    private String urlImagen;
+    private String imagen;
 
     @Schema(description = "Unidad de medida del producto.", example = "kilo")
-    private String unidadMedida;
+    private String unidad;
 }

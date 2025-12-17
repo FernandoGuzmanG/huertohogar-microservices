@@ -44,8 +44,8 @@ class CarritoServiceTest {
         p.setNombre("Producto Test");
         p.setStock(stock);
         p.setPrecio(precio);
-        p.setUnidadMedida("UN");
-        p.setUrlImagen("img.jpg");
+        p.setUnidad("UN");
+        p.setImagen("img.jpg");
         return p;
     }
 

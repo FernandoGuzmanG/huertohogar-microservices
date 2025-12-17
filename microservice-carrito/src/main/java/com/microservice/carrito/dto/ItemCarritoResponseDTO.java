@@ -27,10 +27,10 @@ public class ItemCarritoResponseDTO {
     private String nombreProducto;
 
     @Schema(description = "URL de la imagen del producto.", example = "https://ejemplo.com/img/manzana.jpg" )
-    private String urlImagen;
+    private String imagen;
 
     @Schema(description = "Unidad de medida del producto.", example = "kilo")
-    private String unidadMedida;
+    private String unidad;
 
     @Schema(description = "Precio unitario actual del producto.", example = "1200")
     private Integer precioUnitarioActual;

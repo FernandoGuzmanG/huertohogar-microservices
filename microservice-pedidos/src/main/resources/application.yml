@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: microservice-pedidos
+  config:
+    import: optional:configserver:http://localhost:8888

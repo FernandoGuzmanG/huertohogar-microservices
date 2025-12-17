@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: microservice-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+                  - "http://127.0.0.1:5173"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - Content-Type
+                  - X-User-Correo
+                  - X-User-Roles
+                  - X-User-Id
+                allowCredentials: true
+                maxAge: 3600
+
+            discovery:
+              locator:
+                enabled: true
+          routes:
+            - id: usuarios
+              uri: lb://microservice-usuarios
+              predicates:
+                - Path=/api/usuarios/**
+            - id: productos
+              uri: lb://microservice-productos
+              predicates:
+                - Path=/api/productos/**
+            - id: carrito
+              uri: lb://microservice-carrito
+              predicates:
+                - Path=/api/carrito/**
+            - id: resenas
+              uri: lb://microservice-resenas
+              predicates:
+                - Path=/api/resenas/**
+            - id: contacto
+              uri: lb://microservice-contacto
+              predicates:
+                - Path=/api/contacto/**
+            - id: pedidos
+              uri: lb://microservice-pedidos
+              predicates:
+                - Path=/api/pedidos/**
+
+jwt:
+  secret: "clave-super-secreta-para-mi-proyecto-que-debe-ser-larga"
